@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ad Task Hub</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+}
+header {
+  background: #0a7cff;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+section {
+  background: white;
+  margin: 12px;
+  padding: 15px;
+  border-radius: 8px;
+}
+.task {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+button {
+  background: #0a7cff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+button:active {
+  opacity: 0.8;
+}
+.counter {
+  font-size: 18px;
+  font-weight: bold;
+}
+.footer {
+  font-size: 13px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💰 Advert Task Hub</h1>
+<p>Complete tasks • Earn points • Convert to USDT</p>
+</header>
+
+<section>
+<h2>📌 Today’s Tasks</h2>
+
+<div class="task">
+<b>Task 1:</b> Post this advert on WhatsApp Status  
+<br>Points: <b>10</b>
+<br>
+<button onclick="copyText('https://your-advert-link.com')">Copy Link</button>
+<button onclick="addPoints(10)">Mark Completed</button>
+</div>
+
+<div class="task">
+<b>Task 2:</b> Share promo text on Facebook / Instagram  
+<br>Points: <b>8</b>
+<br>
+<button onclick="copyText('Amazing offer! Join now and earn weekly.')">Copy Text</button>
+<button onclick="addPoints(8)">Mark Completed</button>
+</div>
+
+</section>
+
+<section>
+<h2>📊 Your Performance</h2>
+<p class="counter">Total Points: <span id="points">0</span></p>
+<p class="counter">Estimated USDT: $<span id="usdt">0.00</span></p>
+</section>
+
+<section>
+<h2>💱 Conversion Rate</h2>
+<p>✔ 1 Point = <b>$0.05 USDT</b></p>
+<p>✔ Payments every <b>Sunday</b></p>
+<p>✔ Minimum withdrawal: <b>$1 USDT</b></p>
+</section>
+
+<section>
+<h2>🏆 Weekly Top Performers</h2>
+<ol>
+<li>Username1 – 120 pts – $6.00</li>
+<li>Username2 – 95 pts – $4.75</li>
+<li>Username3 – 80 pts – $4.00</li>
+</ol>
+</section>
+
+<section class="footer">
+⚠️ Points shown here are estimates.  
+Final payouts are confirmed in the WhatsApp group after verification.
+</section>
+
+<script>
+let totalPoints = 0;
+const rate = 0.05;
+
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  alert("Copied successfully!");
+}
+
+function addPoints(points) {
+  totalPoints += points;
+  document.getElementById("points").innerText = totalPoints;
+  document.getElementById("usdt").innerText = (totalPoints * rate).toFixed(2);
+}
+</script>
+
+</body>
+</html>
